@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/Text.App.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="Ghi chép"/>
+        <TextView android:id="@+id/no_wallet" style="@style/Text.App.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_notice" android:padding="14dp" android:text="Tạo túi tiền ở tab Túi tiền để bắt đầu." android:textColor="@color/warn_ink"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/quick_fill" style="@style/Widget.App.Button.Tonal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Chọn mẫu nhập nhanh"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_sheet" android:orientation="vertical" android:padding="16dp">
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Số tiền" app:helperText="Nhập bằng đồng, ví dụ 45000" app:suffixText="₫">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/amount" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:inputType="number" android:maxLines="2" android:textSize="24sp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView style="@style/Text.App.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" android:text="Loại giao dịch"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_field">
+                <Spinner android:id="@+id/transaction_type" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@null" android:contentDescription="Loại giao dịch" android:paddingStart="8dp" android:paddingEnd="36dp"/>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="14dp" android:importantForAccessibility="no" android:src="@drawable/ic_chevron_down"/>
+            </FrameLayout>
+
+            <TextView style="@style/Text.App.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" android:text="Túi tiền nguồn / nhận thu"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_field">
+                <Spinner android:id="@+id/wallet" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@null" android:contentDescription="Túi tiền nguồn / nhận thu" android:paddingStart="8dp" android:paddingEnd="36dp"/>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="14dp" android:importantForAccessibility="no" android:src="@drawable/ic_chevron_down"/>
+            </FrameLayout>
+
+            <LinearLayout android:id="@+id/category_box" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Text.App.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" android:text="Danh mục"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_field">
+                    <Spinner android:id="@+id/category" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@null" android:contentDescription="Danh mục" android:paddingStart="8dp" android:paddingEnd="36dp"/>
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="14dp" android:importantForAccessibility="no" android:src="@drawable/ic_chevron_down"/>
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/target_box" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/Text.App.Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" android:text="Túi nhận chuyển tiền"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="52dp" android:background="@drawable/bg_field">
+                    <Spinner android:id="@+id/target_wallet" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@null" android:contentDescription="Túi nhận chuyển tiền" android:paddingStart="8dp" android:paddingEnd="36dp"/>
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="14dp" android:importantForAccessibility="no" android:src="@drawable/ic_chevron_down"/>
+                </FrameLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/person_box" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="Người hoàn tiền">
+                <AutoCompleteTextView android:id="@+id/person" android:layout_width="match_parent" android:layout_height="wrap_content" android:completionThreshold="1" android:inputType="textCapSentences" android:maxLines="2"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:hint="Nội dung / Tên mẫu">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/note" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:maxLines="2"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/date" style="@style/Widget.App.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Chọn ngày"/>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/save" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="20dp" android:text="Lưu giao dịch" android:textSize="16sp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/save_template" style="@style/Widget.App.Button.Text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Lưu làm mẫu"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/delete_template" style="@style/Widget.App.Button.Text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Xóa mẫu" android:textColor="@color/expense"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_add" android:title="Ghi chép" android:icon="@drawable/ic_nav_add"/>
+    <item android:id="@+id/nav_wallets" android:title="Túi tiền" android:icon="@drawable/ic_nav_wallet"/>
+    <item android:id="@+id/nav_reports" android:title="Báo cáo" android:icon="@drawable/ic_nav_chart"/>
+    <item android:id="@+id/nav_categories" android:title="Danh mục" android:icon="@drawable/ic_nav_category"/>
+</menu>

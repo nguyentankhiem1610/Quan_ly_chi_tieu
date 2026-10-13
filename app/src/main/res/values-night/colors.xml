@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#0D1512</color>
+    <color name="surface">#16211C</color>
+    <color name="ink">#E3EDE8</color>
+    <color name="muted">#9BB0A6</color>
+    <color name="outline">#2B3A33</color>
+    <color name="primary">#7FD6B8</color>
+    <color name="on_primary">#00382B</color>
+    <color name="primary_container">#134A3B</color>
+    <color name="on_primary_container">#CDEBDD</color>
+
+    <color name="income">#5FD3A8</color>
+    <color name="expense">#FF8A75</color>
+    <color name="transfer">#8FB1E6</color>
+    <color name="refund">#E5B567</color>
+    <color name="warn_bg">#3A2D12</color>
+    <color name="warn_ink">#F3D9A0</color>
+
+    <color name="hero_start">#134A3B</color>
+    <color name="hero_end">#1B6B57</color>
+    <color name="hero_on">#F1FAF6</color>
+    <color name="hero_on_soft">#A9D2C4</color>
+</resources>
