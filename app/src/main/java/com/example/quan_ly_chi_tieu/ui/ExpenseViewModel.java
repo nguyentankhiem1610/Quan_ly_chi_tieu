@@ -28,12 +28,15 @@ public class ExpenseViewModel extends AndroidViewModel {
     public final MutableLiveData<com.example.quan_ly_chi_tieu.domain.Period> period=new MutableLiveData<>();
     public final LiveData<List<TransactionRow>> rows;
     public final LiveData<List<CategoryTotal>> categoryTotals;
+    public final LiveData<List<BankNotification>> pendingNotifications;
+    public final LiveData<List<BankNotification>> allNotifications;
     public LocalDate selectedDate=LocalDate.now();
     public int reportMode=0;
     public ExpenseViewModel(@NonNull Application app){
         super(app);repository=new RoomExpenseRepository(AppDatabase.get(app));
         wallets=repository.wallets();categories=repository.categories();templates=repository.templates();
         people=repository.people();balance=repository.balance();pending=repository.pendingRefunds();
+        pendingNotifications=repository.pendingNotifications();allNotifications=repository.allNotifications();
         rows=Transformations.switchMap(period,p->repository.rows(p.start,p.end));
         categoryTotals=Transformations.switchMap(period,p->repository.expenseByCategory(p.start,p.end));
         selectPeriod(selectedDate,0);
@@ -58,5 +61,7 @@ public class ExpenseViewModel extends AndroidViewModel {
     public void deleteCategory(long id){execute(()->repository.deleteCategory(id),false);}
     public void template(QuickTemplate t){execute(()->repository.saveTemplate(t),false);}
     public void deleteTemplate(long id){execute(()->repository.deleteTemplate(id),false);}
+    public void processNotification(long notificationId,long walletId,long categoryId,String note){execute(()->repository.processNotification(notificationId,walletId,categoryId,note),true);}
+    public void deleteNotification(long id){execute(()->repository.deleteNotification(id),false);}
     @Override protected void onCleared(){worker.shutdown();}
 }

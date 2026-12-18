@@ -44,6 +44,24 @@ public class AddTransactionFragment extends Fragment {
         vm.categories.observe(getViewLifecycleOwner(),list->{categories=list;filterCategories(null);});
         vm.templates.observe(getViewLifecycleOwner(),list->templates=list);
         vm.people.observe(getViewLifecycleOwner(),list->person.setAdapter(new ArrayAdapter<>(requireContext(),android.R.layout.simple_dropdown_item_1line,list)));
+        Button bankBtn=view.findViewById(R.id.bank_notifications_btn);
+        vm.pendingNotifications.observe(getViewLifecycleOwner(),list->{
+            boolean granted=BankNotificationDialogHelper.isPermissionGranted(requireContext());
+            if(!granted){
+                bankBtn.setVisibility(View.VISIBLE);
+                bankBtn.setText("⚙️ Cấp quyền đọc thông báo ngân hàng");
+                bankBtn.setOnClickListener(v->BankNotificationDialogHelper.openPermissionSettings(requireContext()));
+            }else if(list!=null&&!list.isEmpty()){
+                bankBtn.setVisibility(View.VISIBLE);
+                bankBtn.setText("📩 "+list.size()+" thông báo ngân hàng mới");
+                bankBtn.setOnClickListener(v->{
+                    List<Wallet> currentWallets=vm.wallets.getValue()!=null?vm.wallets.getValue():Collections.emptyList();
+                    BankNotificationDialogHelper.showNotificationsDialog(requireContext(),vm,list,currentWallets,categories);
+                });
+            }else{
+                bankBtn.setVisibility(View.GONE);
+            }
+        });
         view.findViewById(R.id.quick_fill).setOnClickListener(v->chooseTemplate(false));
         view.findViewById(R.id.delete_template).setOnClickListener(v->chooseTemplate(true));
         view.findViewById(R.id.save_template).setOnClickListener(v->{try{

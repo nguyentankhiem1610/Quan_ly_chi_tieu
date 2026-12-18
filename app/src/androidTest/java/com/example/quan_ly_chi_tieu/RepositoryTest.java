@@ -44,6 +44,29 @@ public class RepositoryTest {
         repo.saveCategory(income,"Lương tháng","INCOME","salary");
         assertEquals("Lương tháng",dao.category(income).name);
     }
+    @Test public void bankParserExtractsInfoCorrectly(){
+        assertTrue(com.example.quan_ly_chi_tieu.domain.BankParser.isBankPackage("com.vietcombank.phone"));
+        com.example.quan_ly_chi_tieu.domain.BankParser.Result res=com.example.quan_ly_chi_tieu.domain.BankParser.parse("com.vietcombank.phone","VCB","SD TK 0123 -50.000VND. SD: 2.000.000VND. ND: Ca phe sang");
+        assertNotNull(res);
+        assertEquals("VCB",res.bankName);
+        assertEquals("EXPENSE",res.type);
+        assertEquals(50000,res.amount);
+        assertEquals(Long.valueOf(2000000),res.balance);
+        assertEquals("Ca phe sang",res.note);
+    }
+    @Test public void processBankNotificationCreatesTransaction(){
+        BankNotification bn=new BankNotification();
+        bn.packageName="com.vietcombank.phone";
+        bn.bankName="VCB";
+        bn.type="EXPENSE";
+        bn.amount=50000;
+        bn.note="Ca phe";
+        bn.timestamp=System.currentTimeMillis()-500;
+        long id=dao.insertBankNotification(bn);
+        repo.processNotification(id,source,expense,"Ca phe sang");
+        assertEquals(950000,dao.wallet(source).balance);
+        assertTrue(dao.bankNotification(id).isProcessed);
+    }
     @Test public void reportExcludesTransfersAndRefundsAndEndBoundary() throws Exception {
         long start=System.currentTimeMillis()-10000,end=start+5000;
         Transaction e=tx("EXPENSE",45000);e.timestamp=start;repo.record(e);

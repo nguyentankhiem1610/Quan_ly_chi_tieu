@@ -12,6 +12,8 @@ public interface ExpenseRepository {
     LiveData<List<TransactionRow>> rows(long start,long end);
     LiveData<List<TransactionRow>> pendingRefunds();
     LiveData<List<CategoryTotal>> expenseByCategory(long start,long end);
+    LiveData<List<BankNotification>> pendingNotifications();
+    LiveData<List<BankNotification>> allNotifications();
     long record(Transaction value);
     void settle(long transactionId,long walletId,long at);
     void saveWallet(long id,String name,String type,long openingBalance);
@@ -20,4 +22,6 @@ public interface ExpenseRepository {
     void deleteCategory(long id);
     void saveTemplate(QuickTemplate value);
     void deleteTemplate(long id);
+    void processNotification(long notificationId,long walletId,long categoryId,String note);
+    void deleteNotification(long id);
 }

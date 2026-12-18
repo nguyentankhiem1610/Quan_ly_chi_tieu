@@ -3,6 +3,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
         <TextView style="@style/Text.App.Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="12dp" android:text="Ghi chép"/>
         <TextView android:id="@+id/no_wallet" style="@style/Text.App.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_notice" android:padding="14dp" android:text="Tạo túi tiền ở tab Túi tiền để bắt đầu." android:textColor="@color/warn_ink"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/bank_notifications_btn" style="@style/Widget.App.Button.Tonal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="📩 0 thông báo ngân hàng mới" android:visibility="gone"/>
         <com.google.android.material.button.MaterialButton android:id="@+id/quick_fill" style="@style/Widget.App.Button.Tonal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Chọn mẫu nhập nhanh"/>
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:background="@drawable/bg_sheet" android:orientation="vertical" android:padding="16dp">

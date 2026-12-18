@@ -15,6 +15,8 @@ public final class RoomExpenseRepository implements ExpenseRepository {
     public LiveData<List<TransactionRow>> rows(long start,long end){return dao.rows(start,end);}
     public LiveData<List<TransactionRow>> pendingRefunds(){return dao.pendingRefunds();}
     public LiveData<List<CategoryTotal>> expenseByCategory(long start,long end){return dao.expenseByCategory(start,end);}
+    public LiveData<List<BankNotification>> pendingNotifications(){return dao.pendingNotifications();}
+    public LiveData<List<BankNotification>> allNotifications(){return dao.allNotifications();}
     private static String required(String text,String label){
         if(text==null||text.trim().isEmpty())throw new IllegalArgumentException("Vui lòng nhập "+label+".");
         return text.trim();
@@ -99,4 +101,20 @@ public final class RoomExpenseRepository implements ExpenseRepository {
         value.title=required(value.title,"tên mẫu");dao.insertTemplate(value);
     });}
     @Override public void deleteTemplate(long id){dao.deleteTemplate(id);}
+    @Override public void processNotification(long notificationId,long walletId,long categoryId,String note){
+        db.runInTransaction(()->{
+            BankNotification item=dao.bankNotification(notificationId);
+            if(item==null)throw new IllegalArgumentException("Thông báo không tồn tại.");
+            Transaction t=new Transaction();
+            t.walletId=walletId;
+            t.type=item.type;
+            t.amount=item.amount;
+            t.categoryId=categoryId;
+            t.note=note==null?"":note.trim();
+            t.timestamp=item.timestamp;
+            record(t);
+            dao.markNotificationProcessed(notificationId);
+        });
+    }
+    @Override public void deleteNotification(long id){dao.deleteNotification(id);}
 }
