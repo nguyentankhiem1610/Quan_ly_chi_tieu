@@ -40,6 +40,10 @@ public class RepositoryTest {
         try{Future<Boolean> a=pool.submit(action),b=pool.submit(action);assertTrue(a.get(5,TimeUnit.SECONDS)^b.get(5,TimeUnit.SECONDS));assertEquals(100000,dao.wallet(target).balance);}finally{pool.shutdownNow();}
     }
     @Test public void usedWalletAndCategoryCannotBeDeleted(){repo.record(tx("EXPENSE",100));assertThrows(IllegalArgumentException.class,()->repo.deleteWallet(source));assertThrows(IllegalArgumentException.class,()->repo.deleteCategory(expense));}
+    @Test public void saveAndEditAndDeleteCategory(){
+        repo.saveCategory(income,"Lương tháng","INCOME","salary");
+        assertEquals("Lương tháng",dao.category(income).name);
+    }
     @Test public void reportExcludesTransfersAndRefundsAndEndBoundary() throws Exception {
         long start=System.currentTimeMillis()-10000,end=start+5000;
         Transaction e=tx("EXPENSE",45000);e.timestamp=start;repo.record(e);

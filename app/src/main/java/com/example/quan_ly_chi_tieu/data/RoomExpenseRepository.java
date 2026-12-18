@@ -81,7 +81,7 @@ public final class RoomExpenseRepository implements ExpenseRepository {
         if(!"EXPENSE".equals(type)&&!"INCOME".equals(type))throw new IllegalArgumentException("Loại danh mục không hợp lệ.");
         db.runInTransaction(()->{
             Category c=id==0?new Category():dao.category(id);
-            if(c==null||c.isDefault)throw new IllegalArgumentException("Chỉ sửa danh mục tùy chỉnh.");
+            if(c==null)throw new IllegalArgumentException("Danh mục không tồn tại.");
             if(id!=0&&!c.type.equals(type)&&dao.categoryUses(id)>0)throw new IllegalArgumentException("Danh mục đã dùng không thể đổi loại.");
             c.name=clean;c.type=type;c.iconName=required(icon,"tên biểu tượng");
             if(id==0)dao.insertCategory(c);else dao.updateCategory(c);
@@ -89,7 +89,8 @@ public final class RoomExpenseRepository implements ExpenseRepository {
     }
     @Override public void deleteCategory(long id){db.runInTransaction(()->{
         Category c=dao.category(id);
-        if(c==null||c.isDefault||dao.categoryUses(id)>0)throw new IllegalArgumentException("Chỉ xóa danh mục tùy chỉnh chưa dùng trong giao dịch hoặc mẫu.");
+        if(c==null)throw new IllegalArgumentException("Danh mục không tồn tại.");
+        if(dao.categoryUses(id)>0)throw new IllegalArgumentException("Không thể xóa danh mục đã được sử dụng trong giao dịch hoặc mẫu nhập nhanh.");
         dao.deleteCategory(id);
     });}
     @Override public void saveTemplate(QuickTemplate value){db.runInTransaction(()->{

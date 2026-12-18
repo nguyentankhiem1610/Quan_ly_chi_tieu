@@ -25,8 +25,8 @@ public class ManagementFragment extends Fragment {
         Button add=view.findViewById(R.id.add);add.setText(categoryMode?"Thêm danh mục":"Thêm túi tiền");add.setOnClickListener(v->{if(categoryMode)editCategory(null);else editWallet(null);});
         vm.busy.observe(getViewLifecycleOwner(),busy->add.setEnabled(!busy));
         if(categoryMode){
-            summary.setText("Chạm danh mục tùy chỉnh để sửa hoặc xóa. Danh mục mặc định được bảo vệ.");
-            vm.categories.observe(getViewLifecycleOwner(),values->{List<Ui.Row> rows=new ArrayList<>();for(Category c:values)rows.add(new Ui.Row(c.name,null,(c.type.equals("EXPENSE")?"Chi tiêu":"Thu nhập")+" · "+c.iconName+(c.isDefault?" · Mặc định":" · Tùy chỉnh"),c.type.equals("EXPENSE")?Ui.EXPENSE:Ui.INCOME,c.isDefault?null:()->editCategory(c)));adapter.submit(rows);});
+            summary.setText("Chạm vào bất kỳ danh mục nào để sửa tên, loại, biểu tượng hoặc xóa.");
+            vm.categories.observe(getViewLifecycleOwner(),values->{List<Ui.Row> rows=new ArrayList<>();for(Category c:values)rows.add(new Ui.Row(c.name,null,(c.type.equals("EXPENSE")?"Chi tiêu":"Thu nhập")+" · "+c.iconName+(c.isDefault?" · Mặc định":" · Tùy chỉnh"),c.type.equals("EXPENSE")?Ui.EXPENSE:Ui.INCOME,()->editCategory(c)));adapter.submit(rows);});
         }else{
             view.findViewById(R.id.hero).setVisibility(View.VISIBLE);summary.setVisibility(View.GONE);
             vm.balance.observe(getViewLifecycleOwner(),value->((TextView)view.findViewById(R.id.hero_value)).setText(Money.format(value)));
@@ -51,13 +51,24 @@ public class ManagementFragment extends Fragment {
         LinearLayout form=Ui.form(requireContext());
         EditText name=Ui.field(requireContext(),form,"Tên danh mục",c==null?"":c.name,false);
         Spinner type=Ui.choice(requireContext(),form,"Loại danh mục",new String[]{"Chi tiêu","Thu nhập"});if(c!=null)type.setSelection(c.type.equals("INCOME")?1:0);
-        EditText icon=Ui.field(requireContext(),form,"Tên biểu tượng",c==null?"category":c.iconName,false);
+        String[] iconLabels={"Ăn uống","Nhà ở & Sinh hoạt","Di chuyển & Phương tiện","Y tế & Sức khỏe","Học tập","Công nghệ & Thiết bị","Giải trí","Mua sắm & Trang phục","Hiếu hỷ & Mối quan hệ","Ngân hàng & Phí","Lương","Thưởng","Thu nhập khác","Khác","Danh mục"};
+        String[] iconCodes={"restaurant","home","commute","health","school","computer","movie","shopping","people","bank","salary","gift","income","more","category"};
+        Spinner iconChoice=Ui.choice(requireContext(),form,"Biểu tượng gợi ý",iconLabels);
+        int defaultIndex=c==null?14:Arrays.asList(iconCodes).indexOf(c.iconName);
+        if(defaultIndex>=0)iconChoice.setSelection(defaultIndex);
+        EditText icon=Ui.field(requireContext(),form,"Tên biểu tượng tùy chỉnh",c==null?"category":c.iconName,false);
+        Ui.change(iconChoice,()->{
+            int pos=iconChoice.getSelectedItemPosition();
+            if(pos>=0&&pos<iconCodes.length)icon.setText(iconCodes[pos]);
+        });
         MaterialAlertDialogBuilder builder=new MaterialAlertDialogBuilder(requireContext()).setTitle(c==null?"Thêm danh mục":"Sửa danh mục").setView(form).setNegativeButton("Hủy",null).setPositiveButton("Lưu",null);
         if(c!=null)builder.setNeutralButton("Xóa",(d,which)->confirm("Xóa danh mục "+c.name+"?",()->vm.deleteCategory(c.id)));
         androidx.appcompat.app.AlertDialog dialog=builder.create();dialog.setOnShowListener(d->dialog.getButton(-1).setOnClickListener(v->{
-            if(name.getText().toString().trim().isEmpty()||icon.getText().toString().trim().isEmpty()){Ui.error(requireContext(),new IllegalArgumentException("Nhập tên và biểu tượng."));return;}
-            vm.category(c==null?0:c.id,name.getText().toString(),type.getSelectedItemPosition()==0?"EXPENSE":"INCOME",icon.getText().toString());dialog.dismiss();
+            String nameText=name.getText().toString().trim();
+            String iconText=icon.getText().toString().trim();
+            if(nameText.isEmpty()||iconText.isEmpty()){Ui.error(requireContext(),new IllegalArgumentException("Vui lòng nhập tên và biểu tượng."));return;}
+            vm.category(c==null?0:c.id,nameText,type.getSelectedItemPosition()==0?"EXPENSE":"INCOME",iconText);dialog.dismiss();
         }));dialog.show();
     }
-    private void confirm(String title,Runnable action){new MaterialAlertDialogBuilder(requireContext()).setTitle(title).setMessage("Dữ liệu đã có giao dịch sẽ được giữ lại.").setNegativeButton("Hủy",null).setPositiveButton("Xóa",(d,w)->action.run()).show();}
+    private void confirm(String title,Runnable action){new MaterialAlertDialogBuilder(requireContext()).setTitle(title).setMessage("Không thể xóa danh mục hoặc túi tiền nếu đã có giao dịch liên quan.").setNegativeButton("Hủy",null).setPositiveButton("Xóa",(d,w)->action.run()).show();}
 }

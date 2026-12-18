@@ -1,5 +1,14 @@
 # Kết quả kiểm tra — 13/10/2026
 
+## Sửa bố cục khi mở bàn phím
+
+- `MainActivity`: root xử lý system bars, display cutout và IME, trả `WindowInsetsCompat.CONSUMED` để các view con không áp dụng lại khoảng trống đã xử lý.
+- Ẩn BottomNavigationView và đường phân cách khi IME hiện; khôi phục khi IME đóng. Giữ `adjustResize` và vùng nhập cuộn được.
+- Build APK ứng dụng và test: PASS. Android Test Runner: **13/13 PASS**, 12,958 giây.
+- `KeyboardLayoutTest` mở/đóng bàn phím hai lần, kiểm tra ô nội dung vẫn nhìn thấy, vùng nhập không bị co do thanh tab, và thanh tab hiện lại sau khi đóng bàn phím.
+- Kiểm tra trên emulator; chưa kiểm tra trực tiếp bàn phím Laban trên điện thoại trong ảnh người dùng.
+- Tham khảo cách consume insets: https://developer.android.com/develop/ui/views/layout/edge-to-edge
+
 ## Tích hợp giao diện từ quanlychitieu_new.zip
 
 - Đã tích hợp 25 tệp giao diện/tài nguyên, gồm `Ui`, `ReportsFragment`, `ManagementFragment`, layout, theme sáng/tối và biểu tượng.

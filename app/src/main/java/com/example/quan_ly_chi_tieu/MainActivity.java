@@ -1,5 +1,6 @@
 package com.example.quan_ly_chi_tieu;
 import android.os.Bundle;
+import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,12 +17,22 @@ public class MainActivity extends AppCompatActivity {
     private final int[] items={R.id.nav_add,R.id.nav_wallets,R.id.nav_reports,R.id.nav_categories};
     @Override protected void onCreate(Bundle state){
         super.onCreate(state);EdgeToEdge.enable(this);setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main),(view,insets)->{
-            Insets bars=insets.getInsets(WindowInsetsCompat.Type.systemBars()|WindowInsetsCompat.Type.ime());
-            view.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;
-        });
         ViewPager2 pager=findViewById(R.id.pager);
         BottomNavigationView nav=findViewById(R.id.navigation);
+        View divider=findViewById(R.id.navigation_divider);
+        // The root owns all safe-area padding. Do not pass handled insets on to
+        // Material navigation: a child applying them again can collapse the form.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main),(view,insets)->{
+            Insets bars=insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            Insets keyboard=insets.getInsets(WindowInsetsCompat.Type.ime());
+            boolean typing=insets.isVisible(WindowInsetsCompat.Type.ime());
+            nav.setVisibility(typing?View.GONE:View.VISIBLE);
+            divider.setVisibility(typing?View.GONE:View.VISIBLE);
+            view.setPadding(bars.left,bars.top,bars.right,Math.max(bars.bottom,keyboard.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(findViewById(R.id.main));
         pager.setAdapter(new FragmentStateAdapter(this){
             @Override public int getItemCount(){return 4;}
             @NonNull @Override public Fragment createFragment(int position){
