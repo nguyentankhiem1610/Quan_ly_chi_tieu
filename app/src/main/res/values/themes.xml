@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Quan_ly_chi_tieu" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Bỏ DayNight để ép app luôn chạy ở chế độ Sáng (Light Theme) và sử dụng đúng màu trắng -->
+    <style name="Theme.Quan_ly_chi_tieu" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorPrimaryContainer">@color/primary_container</item>
@@ -9,14 +10,24 @@
         <item name="colorOnSecondary">@color/on_primary</item>
         <item name="colorSecondaryContainer">@color/primary_container</item>
         <item name="colorOnSecondaryContainer">@color/on_primary_container</item>
+
+        <!-- Sửa lại phần surface để đảm bảo màu nền trắng -->
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/ink</item>
         <item name="colorOnSurfaceVariant">@color/muted</item>
         <item name="colorOutline">@color/outline</item>
         <item name="colorError">@color/expense</item>
+
+        <!-- Cố định màu nền trắng thay vì bị hệ thống can thiệp -->
         <item name="android:colorBackground">@color/app_bg</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="colorSurfaceVariant">@color/app_bg</item>
+
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- Hỗ trợ hiển thị icon system bar đen trên nền trắng sáng -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
 
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.App.Small</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.App.Medium</item>
@@ -24,5 +35,6 @@
 
         <item name="materialButtonStyle">@style/Widget.App.Button</item>
         <item name="textInputStyle">@style/Widget.App.TextInput</item>
+        <item name="bottomNavigationStyle">@style/Widget.App.BottomNavigationView</item>
     </style>
 </resources>

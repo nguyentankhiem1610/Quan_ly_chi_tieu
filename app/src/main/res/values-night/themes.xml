@@ -1,7 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Quan_ly_chi_tieu" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!-- Đổi parent thành Theme.Quan_ly_chi_tieu từ values/themes.xml để đồng bộ 100% (Ép điện thoại ở Dark Mode vẫn phải hiện màu Trắng Sáng) -->
+    <style name="Base.Theme.Quan_ly_chi_tieu" parent="Theme.Quan_ly_chi_tieu">
     </style>
 </resources>

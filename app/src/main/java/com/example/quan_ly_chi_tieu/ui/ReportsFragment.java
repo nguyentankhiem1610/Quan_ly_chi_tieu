@@ -37,8 +37,8 @@ public class ReportsFragment extends Fragment {
         pie=view.findViewById(R.id.pie_chart);bar=view.findViewById(R.id.bar_chart);
         pie.getDescription().setEnabled(false);pie.setNoDataText("Chưa có khoản chi trong kỳ");pie.setCenterText("Chi tiêu");pie.setCenterTextSize(15f);pie.setHoleRadius(58f);pie.setTransparentCircleRadius(62f);pie.setTransparentCircleColor(Color.TRANSPARENT);pie.setDrawEntryLabels(false);pie.getLegend().setWordWrapEnabled(true);
         bar.getDescription().setEnabled(false);bar.setNoDataText("Chưa có dữ liệu");bar.getAxisRight().setEnabled(false);bar.getAxisLeft().setAxisMinimum(0);bar.getXAxis().setPosition(XAxis.XAxisPosition.BOTTOM);bar.getXAxis().setGranularity(1f);
-        int textColor=com.google.android.material.color.MaterialColors.getColor(view,com.google.android.material.R.attr.colorOnSurface);
-        pie.getLegend().setTextColor(textColor);pie.setCenterTextColor(textColor);pie.setHoleColor(com.google.android.material.color.MaterialColors.getColor(view,com.google.android.material.R.attr.colorSurface));
+        int textColor=androidx.core.content.ContextCompat.getColor(requireContext(),R.color.ink);
+        pie.getLegend().setTextColor(textColor);pie.setCenterTextColor(textColor);pie.setHoleColor(androidx.core.content.ContextCompat.getColor(requireContext(),R.color.surface));
         int muted=androidx.core.content.ContextCompat.getColor(requireContext(),R.color.muted),line=androidx.core.content.ContextCompat.getColor(requireContext(),R.color.outline);
         bar.getLegend().setTextColor(textColor);bar.getXAxis().setTextColor(muted);bar.getAxisLeft().setTextColor(muted);bar.getLegend().setTextSize(12f);
         bar.getXAxis().setDrawGridLines(false);bar.getXAxis().setAxisLineColor(line);bar.getAxisLeft().setDrawAxisLine(false);bar.getAxisLeft().setGridColor(line);bar.setDrawGridBackground(false);bar.setNoDataTextColor(muted);pie.setNoDataTextColor(muted);bar.setExtraBottomOffset(4f);
@@ -94,7 +94,7 @@ public class ReportsFragment extends Fragment {
         if(values.isEmpty()){pie.clear();categoryDetail.setText("Chưa có chi tiêu theo danh mục.");return;}
         ArrayList<PieEntry> entries=new ArrayList<>();StringBuilder text=new StringBuilder();
         for(CategoryTotal c:values){entries.add(new PieEntry(c.total/1000f,c.name));text.append(c.name).append(": ").append(Money.format(c.total)).append('\n');}
-        PieDataSet set=new PieDataSet(entries,"");set.setColors(Color.rgb(11,138,106),Color.rgb(224,128,58),Color.rgb(68,103,158),Color.rgb(194,65,93),Color.rgb(160,138,15),Color.rgb(125,91,166),Color.rgb(46,156,176),Color.rgb(112,120,128));set.setSliceSpace(2f);
+        PieDataSet set=new PieDataSet(entries,"");set.setColors(Color.rgb(0,168,107),Color.rgb(216,45,139),Color.rgb(30,136,229),Color.rgb(255,140,0),Color.rgb(142,36,170),Color.rgb(0,172,193),Color.rgb(229,57,53),Color.rgb(63,81,181));set.setSliceSpace(2.5f);
         PieData data=new PieData(set);data.setValueFormatter(new PercentFormatter(pie));data.setValueTextSize(12f);data.setValueTextColor(Color.WHITE);pie.setUsePercentValues(true);pie.setData(data);pie.invalidate();categoryDetail.setText(text.toString());
     }
 }

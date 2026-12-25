@@ -1,24 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="app_bg">#F3F6F4</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="ink">#12221B</color>
-    <color name="muted">#5D6F66</color>
-    <color name="outline">#D5DFD9</color>
-    <color name="primary">#0B5D4B</color>
+    <!-- Backgrounds & Surfaces (Màu nền trắng muốt) -->
+    <color name="app_bg">#FFFFFF</color> <!-- Chuyển hẳn sang trắng 100% -->
+    <color name="surface">#F8F9FA</color> <!-- Màu thẻ/card hơi nổi xám nhạt -->
+    <color name="ink">#1F2937</color>
+    <color name="muted">#6B7280</color>
+    <color name="outline">#E5E7EB</color>
+
+    <!-- Brand / Sky Blue Theme (Màu chủ đạo xanh nhạt, tươi tắn) -->
+    <color name="primary">#0EA5E9</color> <!-- Xanh da trời nhạt -->
     <color name="on_primary">#FFFFFF</color>
-    <color name="primary_container">#CDEBDD</color>
-    <color name="on_primary_container">#04261D</color>
+    <color name="primary_container">#E0F2FE</color> <!-- Nền button màu xanh cực nhạt -->
+    <color name="on_primary_container">#0369A1</color> <!-- Chữ trên button xanh -->
 
-    <color name="income">#117F63</color>
-    <color name="expense">#C93D28</color>
-    <color name="transfer">#44679E</color>
-    <color name="refund">#A8700F</color>
-    <color name="warn_bg">#FBEFD5</color>
-    <color name="warn_ink">#5C3D05</color>
+    <!-- Status & Transaction Colors -->
+    <color name="income">#10B981</color> <!-- Xanh ngọc bích -->
+    <color name="expense">#EF4444</color> <!-- Đỏ tươi -->
+    <color name="transfer">#8B5CF6</color> <!-- Tím nhạt -->
+    <color name="refund">#F59E0B</color> <!-- Cam vàng -->
+    <color name="warn_bg">#FEF3C7</color>
+    <color name="warn_ink">#B45309</color>
 
-    <color name="hero_start">#0B5D4B</color>
-    <color name="hero_end">#14876C</color>
+    <!-- Hero Card Gradient (Xanh nước biển - xanh da trời) -->
+    <color name="hero_start">#0284C7</color>
+    <color name="hero_end">#38BDF8</color>
     <color name="hero_on">#FFFFFF</color>
-    <color name="hero_on_soft">#BFE3D6</color>
+    <color name="hero_on_soft">#BAE6FD</color>
 </resources>
