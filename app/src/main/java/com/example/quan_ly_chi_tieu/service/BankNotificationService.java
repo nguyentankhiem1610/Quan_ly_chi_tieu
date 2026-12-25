@@ -66,7 +66,7 @@ public class BankNotificationService extends NotificationListenerService {
                 }
 
                 // If balance was extracted from notification and a matched wallet exists, update balance
-                if (matchedWallet != null && parsed.balance != null && parsed.balance >= 0) {
+                if (matchedWallet != null && parsed.amount > 0 && parsed.balance != null && parsed.balance >= 0) {
                     try {
                         dao.setBalance(matchedWallet.id, parsed.balance);
                     } catch (Exception e) {

@@ -31,6 +31,17 @@ public class AddTransactionFragment extends Fragment {
         amount=view.findViewById(R.id.amount);note=view.findViewById(R.id.note);person=view.findViewById(R.id.person);
         categoryBox=view.findViewById(R.id.category_box);targetBox=view.findViewById(R.id.target_box);personBox=view.findViewById(R.id.person_box);
         date=view.findViewById(R.id.date);save=view.findViewById(R.id.save);
+        amount.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+            public void onTextChanged(CharSequence s,int start,int before,int count){}
+            public void afterTextChanged(android.text.Editable s){
+                String formatted=Money.formatInput(s.toString());
+                View parent=(View)amount.getParent().getParent();
+                if(parent instanceof com.google.android.material.textfield.TextInputLayout){
+                    ((com.google.android.material.textfield.TextInputLayout)parent).setHelperText(formatted.isEmpty()?"Nhập bằng đồng, ví dụ 45.000 hoặc 100.000.000":"Số tiền: "+formatted);
+                }
+            }
+        });
         if(state!=null)selected=LocalDate.parse(state.getString("date",LocalDate.now().toString()));
         date.setText("Ngày: "+selected);date.setOnClickListener(v->{DatePickerDialog picker=new DatePickerDialog(requireContext(),(p,y,m,d)->{selected=LocalDate.of(y,m+1,d);date.setText("Ngày: "+selected);},selected.getYear(),selected.getMonthValue()-1,selected.getDayOfMonth());picker.getDatePicker().setMaxDate(System.currentTimeMillis());picker.show();});
         Ui.spinner(type,Arrays.asList("Khoản chi","Khoản thu","Lưu hoàn / Cho mượn","Chuyển giữa các túi"));

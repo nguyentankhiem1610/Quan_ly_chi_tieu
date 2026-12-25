@@ -18,7 +18,18 @@ final class Ui {
     static EditText field(Context context,LinearLayout parent,String hint,String value,boolean number){
         com.google.android.material.textfield.TextInputLayout box=new com.google.android.material.textfield.TextInputLayout(context);box.setHint(hint);
         EditText field=new com.google.android.material.textfield.TextInputEditText(context);
-        field.setSingleLine(true);field.setText(value);if(number)field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        field.setSingleLine(true);field.setText(value);
+        if(number){
+            field.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            field.addTextChangedListener(new android.text.TextWatcher(){
+                public void beforeTextChanged(CharSequence s,int start,int count,int after){}
+                public void onTextChanged(CharSequence s,int start,int before,int count){}
+                public void afterTextChanged(android.text.Editable s){
+                    String formatted=com.example.quan_ly_chi_tieu.domain.Money.formatInput(s.toString());
+                    if(!formatted.isEmpty())box.setHelperText("Số tiền: "+formatted);else box.setHelperText(null);
+                }
+            });
+        }
         box.addView(field);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=parent.getChildCount()==0?0:(int)(16*context.getResources().getDisplayMetrics().density);parent.addView(box,lp);return field;
     }
     static LinearLayout form(Context context){LinearLayout form=new LinearLayout(context);form.setOrientation(LinearLayout.VERTICAL);int pad=(int)(24*context.getResources().getDisplayMetrics().density);form.setPadding(pad,(int)(12*context.getResources().getDisplayMetrics().density),pad,8);return form;}

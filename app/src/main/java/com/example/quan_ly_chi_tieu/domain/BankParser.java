@@ -56,36 +56,14 @@ public final class BankParser {
         String fullText = ((title != null ? title : "") + " " + (content != null ? content : "")).trim();
         if (fullText.isEmpty()) return null;
 
-        // 1. Determine Type (+ / INCOME vs - / EXPENSE)
-        String type = "EXPENSE";
         String lower = fullText.toLowerCase(Locale.ROOT);
 
-        if (fullText.contains("+") || lower.contains("cộng") || lower.contains("nhận được") || lower.contains("nhan tu") || lower.contains("chuyển đến") || lower.contains("phát sinh có") || lower.contains("biến động có") || lower.contains("tăng")) {
-            type = "INCOME";
-        } else if (fullText.contains("-") || lower.contains("trừ") || lower.contains("giảm") || lower.contains("thanh toán") || lower.contains("chuyển đi") || lower.contains("phát sinh nợ") || lower.contains("biến động nợ")) {
-            type = "EXPENSE";
+        // 1. Exclude savings account / non-spending notifications
+        if (lower.contains("sổ tiết kiệm") || lower.contains("tiết kiệm") || lower.contains("tài khoản tiết kiệm") || lower.contains("tiền gửi") || lower.contains("tích lũy")) {
+            return null; // Ignore savings updates to prevent corrupting wallet balances
         }
 
-        // 2. Extract Amount
-        Pattern amountPattern = Pattern.compile("(?:[+\\-]\\s*)?([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{4,})(?:\\s*(?:VND|vnd|đ|Đ|dong|đồng))?", Pattern.CASE_INSENSITIVE);
-        Matcher amountMatcher = amountPattern.matcher(fullText);
-
-        long amount = 0;
-        if (amountMatcher.find()) {
-            String rawNumber = amountMatcher.group(1);
-            if (rawNumber != null) {
-                try {
-                    String clean = rawNumber.replaceAll("[.,]", "");
-                    amount = Long.parseLong(clean);
-                } catch (NumberFormatException ignored) {}
-            }
-        }
-
-        if (amount <= 0) {
-            return null; // Could not parse a valid transaction amount
-        }
-
-        // 3. Extract Remaining Balance (Số dư) if present
+        // 2. Extract Remaining Balance (SD) first and strip it from transaction text
         Long balance = null;
         Pattern balancePattern = Pattern.compile("(?:SD|So du|Số dư|balance)[\\s:]*([+\\-]?\\s*[0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{4,})", Pattern.CASE_INSENSITIVE);
         Matcher balanceMatcher = balancePattern.matcher(fullText);
@@ -99,7 +77,37 @@ public final class BankParser {
             }
         }
 
-        // 4. Extract Transaction Note/Content (Nội dung)
+        // Remove the balance part from fullText before searching for transaction amount
+        String txText = fullText.replaceAll("(?i)(?:SD|So du|Số dư|balance)[\\s:]*[+\\-]?\\s*(?:[0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{4,})(?:\\s*(?:VND|vnd|đ|Đ|dong|đồng))?", "");
+
+        // 3. Determine Type (+ / INCOME vs - / EXPENSE)
+        String type = "EXPENSE";
+        if (txText.contains("+") || lower.contains("cộng") || lower.contains("nhận được") || lower.contains("nhan tu") || lower.contains("chuyển đến") || lower.contains("phát sinh có") || lower.contains("biến động có") || lower.contains("tăng")) {
+            type = "INCOME";
+        } else if (txText.contains("-") || lower.contains("trừ") || lower.contains("giảm") || lower.contains("thanh toán") || lower.contains("chuyển đi") || lower.contains("phát sinh nợ") || lower.contains("biến động nợ")) {
+            type = "EXPENSE";
+        }
+
+        // 4. Extract Transaction Amount from txText ONLY (excluding SD balance)
+        Pattern amountPattern = Pattern.compile("(?:[+\\-]\\s*)?([0-9]{1,3}(?:[.,][0-9]{3})+|[0-9]{4,})(?:\\s*(?:VND|vnd|đ|Đ|dong|đồng))?", Pattern.CASE_INSENSITIVE);
+        Matcher amountMatcher = amountPattern.matcher(txText);
+
+        long amount = 0;
+        if (amountMatcher.find()) {
+            String rawNumber = amountMatcher.group(1);
+            if (rawNumber != null) {
+                try {
+                    String clean = rawNumber.replaceAll("[.,]", "");
+                    amount = Long.parseLong(clean);
+                } catch (NumberFormatException ignored) {}
+            }
+        }
+
+        if (amount <= 0) {
+            return null; // Reject transactions with amount <= 0 or missing transaction amount!
+        }
+
+        // 5. Extract Transaction Note/Content (Nội dung)
         String note = "";
         Pattern notePattern = Pattern.compile("(?:ND|Noi dung|Nội dung|Ref|Lời nhắn)[\\s:]*([^.\\n]+)", Pattern.CASE_INSENSITIVE);
         Matcher noteMatcher = notePattern.matcher(fullText);
